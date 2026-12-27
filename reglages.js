@@ -29,9 +29,10 @@ const REGLAGES = {
   // la mention « horaires provisoires » disparaît.
   horairesProvisoires: true,
 
-  // La section « Tenue » et son lien dans le menu : true pour les afficher, false pour les masquer.
-  // Son texte se trouve dans index.html (cherchez « Pour les militaires »).
-  afficherTenue: true,
+  // François sera-t-il en uniforme ? Change le texte pour les militaires dans « Dresscode ».
+  //   true  : oui, avec le dessin et le détail de la tenue T131 ;
+  //   false : non, les invités militaires viennent comme ils le souhaitent.
+  uniforme: true,
 
   // Le déroulé. Ajoutez, retirez ou modifiez des lignes librement.
   deroule: [
@@ -229,12 +230,6 @@ const REGLAGES = {
     {
       question: "Peut-on prendre des photos pendant la cérémonie ?",
       reponse: "Une photographe sera présente pour immortaliser les moments au cours de la journée, vous pouvez malgré tout prendre des photos si vous ne la gênez pas dans son travail."
-    },
-    {
-      // N'apparaît que si la section « Tenue », qui donne la réponse, est masquée
-      question: "Je suis militaire, dois-je venir en uniforme ?",
-      reponse: "J'hésite encore, je réponds ASAP.",
-      siTenueMasquee: true,
     },
   ],
 };
