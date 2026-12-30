@@ -181,7 +181,7 @@ const REGLAGES = {
   questions: [
     {
       question: "À quelle heure revenir pour la soirée ?",
-      reponse: "Après le repas, à l'heure indiquée dans le déroulé. Vous arriverez pour l'ouverture du bal.",
+      reponse: "Après le repas, à l'heure indiquée dans le programme. Vous arriverez pour l'ouverture du bal.",
       pour: "soiree",
     },
     {
@@ -230,6 +230,10 @@ const REGLAGES = {
     {
       question: "Peut-on prendre des photos pendant la cérémonie ?",
       reponse: "Une photographe sera présente pour immortaliser les moments au cours de la journée, vous pouvez malgré tout prendre des photos si vous ne la gênez pas dans son travail."
+    },
+    {
+      question: "Et pour les photos de la soirée ?",
+      reponse: "Pour la soirée, nous aimerions que vous utilisiez notre appareil photo jetable ! C'est une petite application créée par François : sur place, un QR code l'ouvrira sur votre téléphone, sans rien installer. Comme avec un vrai jetable, chacun a un nombre de photos limité et ne les voit pas tout de suite. Le lendemain, les photos de tous les invités seront visibles par tout le monde.",
     },
   ],
 };
