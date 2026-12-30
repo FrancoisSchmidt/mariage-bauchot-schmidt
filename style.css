@@ -7,6 +7,7 @@
   --or-pale: #fdf0d5;
   --olive: #868344;
   --olive-fonce: #565a26;
+  --sauge: #9caf88;
   --brume: #97a4ad;
   --blanc: #fff;
   --titre: 'Playfair', Georgia, serif;
@@ -208,7 +209,8 @@ html:not([data-acces='soiree']) .pour-soiree { display: none; }
 [data-acces='soiree'] .tenue { background: var(--blanc); } /* la section suivante est déjà crème */
 .tenue-grille { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 3rem clamp(2.5rem, 7vw, 7rem); align-items: start; margin-top: 3rem; }
 .tenue-grille p { margin-top: .75rem; font-size: 1.1875rem; }
-.palette { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem .75rem; margin: 1.5rem 0; padding: 0; list-style: none; text-align: center; font-size: .9375rem; line-height: 1.3; }
+.palette { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.25rem .75rem; margin: 1.5rem 0; padding: 0; list-style: none; text-align: center; font-size: .9375rem; line-height: 1.3; }
+.palette li { width: calc((100% - 1.5rem) / 3); }
 .palette span { display: block; width: 4rem; aspect-ratio: 1; margin: 0 auto .5rem; border-radius: 50%; }
 .tenue-militaires { display: grid; grid-template-columns: 13rem minmax(0, 1fr); gap: clamp(1.25rem, 3vw, 2.5rem); align-items: start; }
 [data-uniforme='non'] .tenue-militaires { grid-template-columns: minmax(0, 1fr); }
@@ -411,6 +413,33 @@ dl { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem 2.5rem; margin-t
 dt { font-family: var(--titre); font-size: 1.4375rem; color: var(--rouge); line-height: 1.2; }
 
 /* Réponse */
+/* Deux tirages photo, légèrement inclinés */
+.histoire { background: var(--or-pale); }
+.histoire .cadre { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 3rem clamp(2.5rem, 7vw, 7rem); align-items: center; }
+.tirages { display: flex; justify-content: center; align-items: flex-start; }
+.tirages figure { flex: 0 1 15rem; margin: 0; padding: .7rem .7rem 0; background: var(--blanc); box-shadow: 0 2px 14px rgb(26 41 48 / .22); transform: rotate(-3deg); }
+.tirages figure + figure { margin-left: -1.25rem; transform: rotate(3deg); }
+.tirages img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; }
+/* Trajet en pointillés, du haut d'une photo au haut de l'autre */
+.tirages { position: relative; padding-top: 5rem; }
+.fil { position: absolute; z-index: 1; top: 5.85rem; left: 50%; width: min(14.5rem, 52%); translate: -50% -100%; overflow: visible; }
+.fil path { fill: none; stroke: var(--rouge); stroke-width: 3.5; stroke-dasharray: .1 8; stroke-linecap: round; }
+.fil circle { fill: var(--rouge); }
+.tirages figcaption { padding: .55rem 0 .7rem; font: 400 1.125rem/1.2 var(--titre); text-align: center; }
+/* Mini-carte : la moitié nord de la France, estompée vers le sud */
+.parcours { max-width: 32rem; margin: 2rem 0 0; }
+.parcours svg { display: block; width: 100%; overflow: visible; }
+.pays { fill: #f3d59d; stroke: var(--or); stroke-width: 2; stroke-linejoin: round; -webkit-mask: linear-gradient(#000 70%, transparent 97%) no-repeat; mask: linear-gradient(#000 70%, transparent 97%) no-repeat; }
+.route { fill: none; stroke: var(--rouge); stroke-width: 4; stroke-dasharray: .1 9; stroke-linecap: round; }
+.fleche { fill: none; stroke: var(--rouge); stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; }
+.parcours circle { fill: var(--rouge); }
+.parcours text { fill: var(--nuit); font: 700 1.3125rem var(--texte); }
+.coeur { fill: var(--rouge); stroke: var(--or-pale); stroke-width: 2; paint-order: stroke; }
+.parcours figcaption { display: grid; gap: .4rem; margin-top: .75rem; line-height: 1.4; }
+.parcours figcaption p { display: grid; grid-template-columns: 1.25rem 5.25rem minmax(0, 1fr); gap: .6rem; text-align: left; }
+.parcours figcaption svg { width: 1.25rem; height: 1.25rem; margin-top: .1rem; }
+@media (max-width: 940px) { .histoire .cadre { grid-template-columns: minmax(0, 1fr); } }
+
 .rsvp { background: var(--or); text-align: center; }
 .rsvp .chapo { text-align-last: center; }
 .rsvp-limite { margin-top: 1rem; font-size: 1.1875rem; font-weight: 700; text-align: center; text-wrap: balance; }
