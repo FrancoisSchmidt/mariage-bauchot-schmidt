@@ -31,3 +31,6 @@ dist-ssr
 
 google-sheets
 google-sheets/script-reponses.js
+
+# Faire-part : ils contiennent les mots de passe du site
+faire_parts/
