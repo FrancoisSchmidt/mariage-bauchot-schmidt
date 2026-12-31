@@ -189,6 +189,8 @@ h4 { font-size: 1.1875rem; font-weight: 700; line-height: 1.25; }
 
 /* Version du site pour les invités de la soirée */
 html:not([data-acces='soiree']) .pour-soiree { display: none; }
+/* Version pour les invités de la cérémonie et du vin d'honneur seulement */
+html:not([data-acces='ceremonie']) .pour-ceremonie, [data-acces='ceremonie'] .sauf-ceremonie { display: none !important; }
 .restaurants {
   display: grid;
   grid-template-columns: 1fr 1fr;

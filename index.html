@@ -16,8 +16,8 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&text=Perrine%20%26%20Fran%C3%A7ois&display=block">
   <!-- Augmentez les numéros ?v= à chaque modification d'un de ces fichiers :
        les téléphones chargent alors la nouvelle version au lieu de celle gardée en mémoire -->
-  <link rel="stylesheet" href="style.css?v=37">
-  <script src="acces.js?v=4"></script>
+  <link rel="stylesheet" href="style.css?v=38">
+  <script src="acces.js?v=5"></script>
 </head>
 <body>
 
@@ -51,8 +51,8 @@
       <a href="#dresscode">Dresscode</a>
       <a href="#diner" class="pour-soiree">Où dîner</a>
       <a href="#venir">Comment venir</a>
-      <a href="#loger">Se loger</a>
-      <a href="#lorraine">Visiter la Lorraine</a>
+      <a href="#loger" class="sauf-ceremonie">Se loger</a>
+      <a href="#lorraine" class="sauf-ceremonie">Visiter la Lorraine</a>
       <a href="#faq">Questions</a>
     </div>
     <a href="#rsvp" class="menu-reponse">Confirmer ma présence</a>
@@ -141,8 +141,10 @@
       </div>
       <article>
         <h3>Centre mondial de la Paix</h3>
-        <p class="role">La réception</p>
-        <p>La fête se poursuit à Verdun, dans l'ancien palais épiscopal, juste à côté de la cathédrale.</p>
+        <p class="role sauf-ceremonie">La réception</p>
+        <p class="role pour-ceremonie">Le vin d'honneur</p>
+        <p class="sauf-ceremonie">La fête se poursuit à Verdun, dans l'ancien palais épiscopal, juste à côté de la cathédrale.</p>
+        <p class="pour-ceremonie">Nous vous retrouvons à Verdun pour le vin d'honneur, dans les jardins de l'ancien palais épiscopal, juste à côté de la cathédrale.</p>
         <a class="lien" href="https://www.google.com/maps/search/?api=1&query=Centre%20mondial%20de%20la%20Paix%20Verdun" target="_blank" rel="noopener">Voir le Centre mondial de la Paix sur la carte</a>
       </article>
     </div>
@@ -152,6 +154,7 @@
     <div class="cadre">
       <h2>Le programme</h2>
       <p class="chapo pour-soiree">Nous serions très heureux de vous avoir avec nous pour la cérémonie, le vin d'honneur, puis la soirée. Le dîner se tiendra en plus petit comité&nbsp;: profitez-en pour découvrir une table de Verdun, et revenez faire la fête avec nous après le repas.</p>
+      <p class="chapo pour-ceremonie">Nous serions très heureux de vous avoir avec nous pour la cérémonie, puis pour partager le vin d'honneur.</p>
       <p class="chapo" id="provisoire">Ces horaires sont provisoires. Nous les confirmerons à l'approche du jour J.</p>
       <!-- Rempli à partir de reglages.js -->
       <div class="programme" id="programme"></div>
@@ -181,7 +184,7 @@
           <div>
             <h3>Pour les militaires</h3>
             <p class="avec-uniforme">François sera en uniforme pour les deux cérémonies. Les militaires sont donc invités à se vêtir de la tenue&nbsp;T131 (tenue de cérémonie, gants blancs, insignes, médailles pendantes, épée).</p>
-            <p class="avec-uniforme">Pour la soirée, François sera en tenue civile. Libre à vous de vous changer aussi ou de rester en uniforme.</p>
+            <p class="avec-uniforme sauf-ceremonie">Pour la soirée, François sera en tenue civile. Libre à vous de vous changer aussi ou de rester en uniforme.</p>
             <p class="sans-uniforme">François ne sera pas en uniforme. Les invités militaires sont libres de venir comme ils le souhaitent.</p>
           </div>
         </div>
@@ -250,7 +253,7 @@
     </div>
   </section>
 
-  <section class="loger" id="loger">
+  <section class="loger sauf-ceremonie" id="loger">
     <div class="cadre">
       <h2>Se loger à Verdun</h2>
       <p class="chapo">Tous les logements du plan sont à moins de 15&nbsp;minutes à pied du Centre mondial de la Paix&nbsp;: vous pourrez rentrer de la fête sans reprendre la voiture. Réservez tôt, et demandez comment entrer après minuit, car certains accueils ferment en soirée.</p>
@@ -299,7 +302,7 @@
     </div>
   </section>
 
-  <section class="lorraine cadre" id="lorraine">
+  <section class="lorraine cadre sauf-ceremonie" id="lorraine">
     <h2>Visiter la Lorraine</h2>
     <p class="chapo">Nous sommes <strong style="text-decoration: underline;">très attachés</strong> à notre région. Si vous pouvez rester quelques jours de plus, voici par où commencer. Les temps de route sont donnés au départ de Verdun, à titre indicatif.</p>    <div class="lorraine-grille">
       <div class="carte">
@@ -410,7 +413,7 @@
     </div>
   </section>
 
-  <section class="gouter">
+  <section class="gouter sauf-ceremonie">
     <div class="cadre gouter-grille">
       <img src="images/mirabelles.svg" alt="" loading="lazy" width="550" height="335">
       <div>
@@ -499,7 +502,7 @@
 <a class="remonter" id="remonter" href="#haut" aria-label="Remonter en haut de la page" title="Remonter"><img src="images/alerion.svg" alt=""></a>
 
 <script src="photos.js?v=1"></script>
-<script src="reglages.js?v=17"></script>
-<script src="script.js?v=16"></script>
+<script src="reglages.js?v=18"></script>
+<script src="script.js?v=18"></script>
 </body>
 </html>

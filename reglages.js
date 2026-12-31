@@ -16,11 +16,12 @@ const REGLAGES = {
   // Laissez vide pour ne pas mettre de date limite.
   dateLimiteReponse: "2027-03-15",
 
-  // Le site a deux versions, selon le mot de passe saisi :
+  // Le site a trois versions, selon le mot de passe saisi :
   //   "complet" : les invités de toute la journée ;
-  //   "soiree"  : les invités de la cérémonie, du vin d'honneur et de la soirée.
-  // Plus bas, une ligne avec  pour: "complet"  ou  pour: "soiree"  ne s'affiche
-  // que dans cette version. Sans  pour , elle s'affiche dans les deux.
+  //   "soiree"  : les invités de la cérémonie, du vin d'honneur et de la soirée ;
+  //   "ceremonie" : les invités de la cérémonie et du vin d'honneur seulement.
+  // Plus bas, une ligne avec  pour: "complet"  ne s'affiche que dans cette version, et
+  // avec  pour: ["complet", "soiree"]  dans ces deux-là. Sans  pour , elle s'affiche partout.
 
   // Date et heure visées par le compte à rebours.
   dateMariage: "2027-08-21T14:30:00+02:00",
@@ -53,13 +54,13 @@ const REGLAGES = {
         { heure: "20h00", titre: "Pause dîner", detail: "Le temps de goûter une bonne table de Verdun.", pour: "soiree" },
         { heure: "22h30", titre: "Ouverture du bal", detail: "Pour mettre le feu au dancefloor.", pour: "complet" },
         { heure: "22h30", titre: "Retour à la fête et ouverture du bal", detail: "On vous attend au Centre mondial de la Paix.", pour: "soiree" },
-        { heure: "00h30", titre: "Soirée dansante", detail: "Jusqu'au bout de la nuit." },
+        { heure: "00h30", titre: "Soirée dansante", detail: "Jusqu'au bout de la nuit.", pour: ["complet", "soiree"] },
       ],
     },
     {
       ville: "Le lendemain, à Verdun",
       etapes: [
-        { heure: "Matin", titre: "Brunch du dimanche", detail: "Au Centre mondial de la Paix, pour prolonger la fête avant de reprendre la route." },
+        { heure: "Matin", titre: "Brunch du dimanche", detail: "Au Centre mondial de la Paix, pour prolonger la fête avant de reprendre la route.", pour: ["complet", "soiree"] },
       ],
     },
   ],
@@ -210,10 +211,12 @@ const REGLAGES = {
     {
       question: "Où dormir ?",
       reponse: "Verdun est le plus pratique, puisque la soirée s'y termine. Réservez assez tôt : le mois d'août attire du monde dans la région.",
+      pour: ["complet", "soiree"],
     },
     {
       question: "Comment rentrer après la soirée ?",
       reponse: "Si vous buvez, ne prenez pas le volant : désignez un conducteur, dormez à Verdun ou réservez un taxi à l'avance, car ils sont peu nombreux la nuit.",
+      pour: ["complet", "soiree"],
     },
     {
       question: "Quel temps fait-il fin août en Meuse ?",
@@ -234,6 +237,7 @@ const REGLAGES = {
     {
       question: "Et pour les photos de la soirée ?",
       reponse: "Pour la soirée, nous aimerions que vous utilisiez notre appareil photo jetable ! C'est une petite application créée par François : sur place, un QR code l'ouvrira sur votre téléphone, sans rien installer. Comme avec un vrai jetable, chacun a un nombre de photos limité et ne les voit pas tout de suite. Le lendemain, les photos de tous les invités seront visibles par tout le monde.",
+      pour: ["complet", "soiree"],
     },
   ],
 };

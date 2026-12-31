@@ -40,14 +40,14 @@ const insecable = (texte) => texte.replace(/ ([?!:;])/g, '\u00a0$1');
 // Dresscode : textes « avec » ou « sans » uniforme (voir style.css)
 document.documentElement.dataset.uniforme = REGLAGES.uniforme ? 'oui' : 'non';
 
-// Contenus qui dépendent du mot de passe saisi (« complet » ou « soiree »)
+// Contenus qui dépendent du mot de passe saisi (« complet », « soiree » ou « ceremonie »)
 function afficherContenus() {
   const version = document.documentElement.dataset.acces || 'complet';
-  const visible = ({ pour }) => !pour || pour === version;
+  const visible = ({ pour }) => !pour || [pour].flat().includes(version);
 
   // Déroulé
   document.getElementById('programme').replaceChildren(
-    ...REGLAGES.deroule.map(({ ville, etapes }) => {
+    ...REGLAGES.deroule.filter(({ etapes }) => etapes.some(visible)).map(({ ville, etapes }) => {
       const bloc = creer('div', '', 'etape-ville');
       const liste = creer('ol');
       etapes.filter(visible).forEach(({ heure, titre, detail }) => {
@@ -216,11 +216,16 @@ function basculer(bloc, visible) {
   bloc.disabled = !visible;
 }
 
+// Invité à la cérémonie et au vin d'honneur seulement, d'après le mot de passe saisi
+// ou la colonne « Invitation » du tableau : ni brunch, ni hébergement
+const ceremonieSeule = (personne) =>
+  document.documentElement.dataset.acces === 'ceremonie' || personne.ceremonieSeule === true;
+
 function creerPersonne(personne, i) {
   const bloc = creer('div', '', 'personne');
   bloc.setAttribute('role', 'group');
   bloc.setAttribute('aria-label', personne.nom);
-  const presence = creerQuestion('Présence', `vient-${i}`, {
+  const presence = creerQuestion(ceremonieSeule(personne) ? "Présence à la cérémonie et au vin d'honneur" : 'Présence', `vient-${i}`, {
     oui: 'Vient avec plaisir',
     non: 'Ne pourra pas venir',
   });
@@ -237,12 +242,14 @@ function creerPersonne(personne, i) {
     });
     details.append(diner, repas);
   }
-  details.append(
-    creerQuestion('Brunch du dimanche matin', `brunch-${i}`, {
-      oui: 'Reste pour le brunch',
-      non: 'Ne reste pas pour le brunch',
-    }),
-  );
+  if (!ceremonieSeule(personne)) {
+    details.append(
+      creerQuestion('Brunch du dimanche matin', `brunch-${i}`, {
+        oui: 'Reste pour le brunch',
+        non: 'Ne reste pas pour le brunch',
+      }),
+    );
+  }
   const actualiserBloc = () => {
     const choisi = (nom) => bloc.querySelector(`[name="${nom}-${i}"]:checked`)?.value;
     basculer(details, choisi('vient') === 'oui');
@@ -254,9 +261,11 @@ function creerPersonne(personne, i) {
   return bloc;
 }
 
-// L'hébergement est demandé une fois par foyer, dès qu'une personne vient
+// L'hébergement est demandé une fois par foyer, dès qu'une personne invitée à la soirée vient
 function actualiserHebergement() {
-  const quelquUnVient = Boolean(reponse.querySelector('[name^="vient-"][value="oui"]:checked'));
+  const quelquUnVient = foyer.some(
+    (personne, i) => !ceremonieSeule(personne) && reponse.querySelector(`[name="vient-${i}"][value="oui"]:checked`),
+  );
   basculer(document.getElementById('hebergement'), quelquUnVient);
 }
 reponse.addEventListener('change', actualiserHebergement);
