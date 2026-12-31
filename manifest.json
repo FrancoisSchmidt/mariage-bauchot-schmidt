@@ -1,0 +1,27 @@
+{
+  "name": "Mariage François & Perrine",
+  "short_name": "F & P 2027",
+  "lang": "fr",
+  "start_url": "./",
+  "display": "browser",
+  "background_color": "#fffdf8",
+  "theme_color": "#E09B35",
+  "icons": [
+    {
+      "src": "images/icone-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "images/icone-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "images/icone-512-masque.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
